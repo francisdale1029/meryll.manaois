@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meryll Manaois — FMCG Commercial Leader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #1a1916;
+      --mid:     #6b6760;
+      --light:   #b5b0a8;
+      --paper:   #f7f5f1;
+      --accent:  #c2410c;
+      --rule:    #e2ddd7;
+      --serif:   'Cormorant Garamond', Georgia, serif;
+      --sans:    'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── LAYOUT ── */
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      backdrop-filter: blur(8px);
+    }
+    nav .inner {
+      max-width: 900px; margin: 0 auto; padding: 0 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      height: 56px;
+    }
+    .nav-name {
+      font-family: var(--serif); font-size: 1.05rem; font-weight: 600;
+      letter-spacing: .02em;
+    }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+      text-decoration: none; color: var(--mid);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    header {
+      padding: 120px 0 80px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-tag {
+      font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--accent); font-weight: 500; margin-bottom: 1.4rem;
+    }
+    h1 {
+      font-family: var(--serif); font-size: clamp(2.8rem, 6vw, 4.4rem);
+      font-weight: 300; line-height: 1.1; letter-spacing: -.01em;
+      margin-bottom: 1.4rem;
+    }
+    h1 em { font-style: italic; }
+    .hero-sub {
+      max-width: 520px; color: var(--mid); font-size: .95rem; line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .hero-contact {
+      display: flex; flex-wrap: wrap; gap: 1.8rem;
+      font-size: .78rem; letter-spacing: .06em;
+    }
+    .hero-contact a {
+      color: var(--mid); text-decoration: none;
+      display: flex; align-items: center; gap: .4rem;
+      transition: color .2s;
+    }
+    .hero-contact a:hover { color: var(--accent); }
+    .hero-contact svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    /* ── STATS BAR ── */
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin: 0;
+    }
+    .stat {
+      padding: 2rem 2rem 2rem 0;
+      border-right: 1px solid var(--rule);
+    }
+    .stat:last-child { border-right: none; padding-left: 2rem; }
+    .stat:nth-child(2) { padding-left: 2rem; }
+    .stat-num {
+      font-family: var(--serif); font-size: 2.4rem; font-weight: 300;
+      color: var(--ink); line-height: 1;
+    }
+    .stat-label { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mid); margin-top: .4rem; }
+
+    /* ── SECTION TITLES ── */
+    section { padding: 72px 0; border-bottom: 1px solid var(--rule); }
+    section:last-child { border-bottom: none; }
+    .section-header {
+      display: flex; align-items: baseline; gap: 1.2rem;
+      margin-bottom: 3rem;
+    }
+    .section-num { font-family: var(--serif); font-size: .85rem; color: var(--light); }
+    h2 {
+      font-family: var(--serif); font-size: 1.8rem; font-weight: 400;
+      letter-spacing: -.01em;
+    }
+
+    /* ── CAPABILITIES GRID ── */
+    .caps-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+    .cap-card {
+      background: var(--paper); padding: 1.8rem;
+      transition: background .25s;
+    }
+    .cap-card:hover { background: #fff; }
+    .cap-icon { font-size: 1.2rem; margin-bottom: .8rem; }
+    .cap-title {
+      font-family: var(--serif); font-size: 1.05rem; font-weight: 600;
+      margin-bottom: .5rem;
+    }
+    .cap-body { font-size: .82rem; color: var(--mid); line-height: 1.75; }
+
+    /* ── EXPERIENCE ── */
+    .exp-item { display: grid; grid-template-columns: 160px 1fr; gap: 2.5rem; padding: 2.4rem 0; border-top: 1px solid var(--rule); }
+    .exp-item:first-child { border-top: none; padding-top: 0; }
+    .exp-meta { padding-top: .15rem; }
+    .exp-period { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--mid); line-height: 1.5; }
+    .exp-company {
+      font-family: var(--serif); font-size: .9rem; font-weight: 600;
+      color: var(--accent); margin-top: .6rem; text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .exp-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 400; margin-bottom: .5rem; line-height: 1.35; }
+    .exp-points { list-style: none; margin-top: .8rem; }
+    .exp-points li {
+      font-size: .83rem; color: var(--mid); padding: .3rem 0 .3rem 1rem;
+      border-left: 1px solid var(--rule); margin-bottom: .2rem;
+      line-height: 1.65;
+    }
+    .exp-points li strong { color: var(--ink); font-weight: 500; }
+    .awards { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+    .award-tag {
+      font-size: .7rem; padding: .2rem .7rem;
+      border: 1px solid var(--rule); color: var(--mid);
+      letter-spacing: .04em;
+      transition: border-color .2s, color .2s;
+      cursor: default;
+    }
+    .award-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── SKILLS STRIP ── */
+    .skills-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.5rem; }
+    .skill-group-title {
+      font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem; font-weight: 500;
+    }
+    .skill-list { list-style: none; }
+    .skill-list li {
+      font-size: .83rem; color: var(--mid); padding: .45rem 0;
+      border-bottom: 1px solid var(--rule); line-height: 1.4;
+    }
+    .skill-list li:last-child { border-bottom: none; }
+
+    /* ── EDUCATION ── */
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem; }
+    .edu-card { border-left: 2px solid var(--rule); padding-left: 1.2rem; transition: border-color .2s; }
+    .edu-card:hover { border-color: var(--accent); }
+    .edu-school { font-family: var(--serif); font-size: 1rem; font-weight: 600; margin-bottom: .3rem; line-height: 1.3; }
+    .edu-degree { font-size: .82rem; color: var(--mid); }
+    .edu-honor { font-size: .72rem; color: var(--accent); letter-spacing: .05em; margin-top: .4rem; font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 3rem 0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .75rem; color: var(--light);
+    }
+    .footer-cta a {
+      font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink);
+      padding-bottom: .1rem; transition: color .2s, border-color .2s;
+    }
+    .footer-cta a:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ── FADE-IN ── */
+    .fade { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .fade.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(3) { border-right: none; border-top: 1px solid var(--rule); grid-column: span 2; }
+      .caps-grid { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: .6rem; }
+      .exp-meta { display: flex; gap: 1.2rem; align-items: baseline; }
+      .skills-cols { grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="inner">
+      <span class="nav-name">Meryll Manaois</span>
+      <ul class="nav-links">
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="wrap">
+    <header class="fade">
+      <p class="hero-tag">FMCG · Commercial Strategy · Sales Leadership</p>
+      <h1>Meryll <em>Ysabel</em><br>Manaois</h1>
+      <p class="hero-sub">
+        10 years building category dominance and channel growth across P&G, Colgate-Palmolive, Henkel Beauty, and Monde Nissin. I turn stagnant categories into market share leaders — from crafting go-to-market strategy to leading multimillion-peso trade budgets.
+      </p>
+      <div class="hero-contact">
+        <a href="tel:+639175017501">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .82h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +63 917 501 7501
+        </a>
+        <a href="mailto:meryllysabelmanaois@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          meryllysabelmanaois@gmail.com
+        </a>
+        <a href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Mandaluyong City, Metro Manila
+        </a>
+      </div>
+    </header>
+
+    <!-- STATS -->
+    <div class="stats fade">
+      <div class="stat">
+        <div class="stat-num">10</div>
+        <div class="stat-label">Years in FMCG</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Top-Tier FMCG Companies</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Industry Awards</div>
+      </div>
+    </div>
+
+    <!-- CAPABILITIES -->
+    <section id="capabilities">
+      <div class="section-header fade">
+        <span class="section-num">01</span>
+        <h2>What I Bring to the Table</h2>
+      </div>
+      <div class="caps-grid fade">
+        <div class="cap-card">
+          <div class="cap-icon">◈</div>
+          <div class="cap-title">Category Strategy & Leadership</div>
+          <div class="cap-body">I own brands end-to-end — from annual business planning to in-store execution. At P&G, I reversed years of decline for Safeguard, the Philippines' #1 bath soap brand, and earned recognition as the region's Best Business Unit.</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">◇</div>
+          <div class="cap-title">Omni-Channel Go-to-Market</div>
+          <div class="cap-body">I design channel-specific strategies for modern trade, cash & carry, convenience stores, and e-commerce (Lazada, Shopee). I understand each channel's shopper dynamics and tailor assortment, pricing, and promotions accordingly.</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">◈</div>
+          <div class="cap-title">Trade Investment & P&L Management</div>
+          <div class="cap-body">I manage multimillion-peso trade budgets with strong ROI discipline — allocating spend to high-impact bets, running quarterly sufficiency planning, and presenting results to GMs and senior leadership.</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">◇</div>
+          <div class="cap-title">Key Account & Customer Development</div>
+          <div class="cap-body">I've led head-office negotiations at 7-Eleven, Prince Hypermart, Ministop, FamilyMart, Puregold, Watsons, and Landers — consistently winning Supplier of the Year and Best Key Account Manager awards.</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">◈</div>
+          <div class="cap-title">Cross-Functional Influence</div>
+          <div class="cap-body">I align Sales, Brand, Finance, and Supply Chain toward one business plan. I translate brand strategy into executable shopper programs and have a track record of leading teams through complex, multi-stakeholder initiatives.</div>
+        </div>
+        <div class="cap-card">
+          <div class="cap-icon">◇</div>
+          <div class="cap-title">Data-Driven Execution</div>
+          <div class="cap-body">I work fluently in SAP BI, Power BI, and advanced Excel. I build forecasting models, offtake trackers, and channel playbooks that teams continue using long after I've moved on.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-header fade">
+        <span class="section-num">02</span>
+        <h2>Career Timeline</h2>
+      </div>
+
+      <!-- P&G Safeguard -->
+      <div class="exp-item fade">
+        <div class="exp-meta">
+          <div class="exp-period">Oct 2023 — Present</div>
+          <div class="exp-company">Procter & Gamble</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Category Market Strategy & Planning Senior Manager — Safeguard Philippines</div>
+          <ul class="exp-points">
+            <li>Owns the end-to-end GTM strategy for <strong>Safeguard, the #1 bath soap brand in the Philippines</strong> — distribution, visibility, promotions, and innovation across all retail channels.</li>
+            <li>Leads annual and quarterly business planning with Sales, Brand, Finance, and Supply Chain; manages the full Safeguard trade budget with strict ROI discipline.</li>
+            <li>Delivered a <strong>category growth turnaround</strong> after years of decline — recognized at the regional AMA level as the Best Business Unit (SMO) among all countries.</li>
+            <li>Presents category performance and strategic recommendations directly to the General Manager and senior leadership.</li>
+          </ul>
+          <div class="awards">
+            <span class="award-tag">3× Quarter Awardee</span>
+            <span class="award-tag">GM's Cup Team Winner</span>
+            <span class="award-tag">Best Business Unit (AMA Region)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P&G Cash & Carry -->
+      <div class="exp-item fade">
+        <div class="exp-meta">
+          <div class="exp-period">Dec 2022 — Sep 2023</div>
+          <div class="exp-company">Procter & Gamble</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Channel Market Strategy & Planning Senior Manager — Cash & Carry</div>
+          <ul class="exp-points">
+            <li>Designed and executed national channel strategies for Puregold, Gaisano, and mid-sized wholesale retailers, targeting both end-consumers and reseller shoppers.</li>
+            <li>Pioneered <strong>data-driven, shopper-based programs</strong> that drove market share gains; led quarterly sales sufficiency and execution planning across sales, distributor, and brand teams.</li>
+            <li>Built a codified cash & carry channel playbook later adopted by multiple other business units.</li>
+          </ul>
+          <div class="awards">
+            <span class="award-tag">GM "Call Your Shot" Awardee</span>
+            <span class="award-tag">Best Fiscal Year in Over a Decade</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- P&G KAM -->
+      <div class="exp-item fade">
+        <div class="exp-meta">
+          <div class="exp-period">Jun 2021 — Nov 2022</div>
+          <div class="exp-company">Procter & Gamble</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Key Account Manager — Indirect Cash & Carry Channel</div>
+          <ul class="exp-points">
+            <li>Managed national accounts: <strong>Prince Hypermart, Super 8 Grocer, San Roque Supermarket</strong> — delivering consistent growth in shipment, offtake, and market share.</li>
+            <li>Led Head & Shoulders to the <strong>#1 shampoo brand</strong> in Prince Hypermart through targeted pricing, bundling, and seasonal promotions.</li>
+            <li>Oversaw three mega distributors across Visayas and Greater Manila Area, ensuring optimal inventory and efficient order-to-cash.</li>
+          </ul>
+          <div class="awards">
+            <span class="award-tag">Best KAM – Non-Food (Prince 2022)</span>
+            <span class="award-tag">Supplier of the Year 2021</span>
+            <span class="award-tag">Best in Supply Management 2021</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Synagie -->
+      <div class="exp-item fade">
+        <div class="exp-meta">
+          <div class="exp-period">Nov 2020 — Jun 2021</div>
+          <div class="exp-company">Synagie Inc.</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Customer Business Development Manager — Omnichannel (Henkel Beauty)</div>
+          <ul class="exp-points">
+            <li>Spearheaded offline distribution for Henkel Beauty — listed SKUs in all <strong>Landers Superstores and Watsons</strong> nationwide; built the distribution model from scratch, including forecasting, trading terms, and replenishment systems.</li>
+            <li>Co-led e-commerce operations on Lazada and Shopee, delivering <strong>35% average MoM sales growth</strong> since launch.</li>
+            <li>Partnered with Asia Pacific brand principals to design the market re-entry strategy for Henkel Philippines.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Colgate North Luzon -->
+      <div class="exp-item fade">
+        <div class="exp-meta">
+          <div class="exp-period">Jul — Nov 2020</div>
+          <div class="exp-company">Colgate-Palmolive</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Customer Development Manager — North Luzon, Direct Trade</div>
+          <ul class="exp-points">
+            <li>Managed regional chains CSI Supermarket and Red Camia Supermarket (Pangasinan & La Union), streamlining replenishment cycles and reducing out-of-stocks.</li>
+            <li>Built inventory and offtake templates enabling data-driven, prescriptive sales analysis for CSI.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Colgate CVS -->
+      <div class="exp-item fade">
+        <div class="exp-meta">
+          <div class="exp-period">May 2018 — Jun 2020</div>
+          <div class="exp-company">Colgate-Palmolive</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Customer Development Manager — Convenience Stores</div>
+          <ul class="exp-points">
+            <li>Led national HO negotiations for <strong>7-Eleven, Ministop, and FamilyMart</strong>; delivered <strong>21% growth in FY2019</strong> through new product launches and differentiated shopper programs.</li>
+            <li>Worked cross-functionally with Brand, Demand Planning, Finance, and Shopper Marketing to align on strategy and customer efficiency.</li>
+          </ul>
+          <div class="awards">
+            <span class="award-tag">Best CDM – Toothpaste (28% growth)</span>
+            <span class="award-tag">Best CDM – Personal Care (37% growth)</span>
+            <span class="award-tag">Non-Food Supplier of the Year (Ministop 2019)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monde Nissin -->
+      <div class="exp-item fade">
+        <div class="exp-meta">
+          <div class="exp-period">Aug 2016 — Apr 2018</div>
+          <div class="exp-company">Monde Nissin</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Key Accounts Specialist II — Convenience Stores</div>
+          <ul class="exp-points">
+            <li>Managed national HO negotiations with <strong>7-Eleven Philippines</strong> — pricing, assortment, trade terms, promo calendars, and demand planning.</li>
+            <li>Launched Dutch Mill Delight 400ml exclusively in 7-Eleven — the <strong>first introduction of the SKU in the Philippines</strong> — achieving rapid nationwide distribution.</li>
+          </ul>
+          <div class="awards">
+            <span class="award-tag">2× KAM Awardee (7-Eleven 2017 & 2018)</span>
+            <span class="award-tag">Innovation Award 2017</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-header fade">
+        <span class="section-num">03</span>
+        <h2>Toolkit</h2>
+      </div>
+      <div class="skills-cols fade">
+        <div>
+          <p class="skill-group-title">Commercial</p>
+          <ul class="skill-list">
+            <li>Go-to-Market Strategy</li>
+            <li>Category Growth Planning</li>
+            <li>Channel & Trade Planning</li>
+            <li>Key Account Management</li>
+            <li>Budget & Investment Optimization</li>
+            <li>Customer Negotiation</li>
+          </ul>
+        </div>
+        <div>
+          <p class="skill-group-title">Leadership & Influence</p>
+          <ul class="skill-list">
+            <li>Cross-Functional Alignment</li>
+            <li>Distributor & Stakeholder Management</li>
+            <li>Executive Communication</li>
+            <li>Team & People Leadership</li>
+            <li>Project & Initiative Management</li>
+          </ul>
+        </div>
+        <div>
+          <p class="skill-group-title">Tools & Platforms</p>
+          <ul class="skill-list">
+            <li>SAP Business Intelligence</li>
+            <li>Power BI</li>
+            <li>Advanced Excel & PowerPoint</li>
+            <li>Shopee & Lazada Seller Platforms</li>
+            <li>Google Ads (Search & Display)</li>
+            <li>Adobe Photoshop & Illustrator</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-header fade">
+        <span class="section-num">04</span>
+        <h2>Education</h2>
+      </div>
+      <div class="edu-grid fade">
+        <div class="edu-card">
+          <div class="edu-school">University of the Philippines — Diliman Extension (Pampanga)</div>
+          <div class="edu-degree">Master of Management, 2022</div>
+          <div class="edu-honor">GWA 1.35 / 1.0</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-school">University of the Philippines — Diliman</div>
+          <div class="edu-degree">BS Business Administration, 2016</div>
+          <div class="edu-honor">Cum Laude · GWA 1.61 / 1.0</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-school">Angeles City Science High School</div>
+          <div class="edu-degree">Class of 2012</div>
+          <div class="edu-honor">Valedictorian · Outstanding Secondary Student of Angeles City</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="fade">
+      <span>© 2025 Meryll Ysabel M. Manaois</span>
+      <span class="footer-cta"><a href="mailto:meryllysabelmanaois@gmail.com">Get in touch →</a></span>
+    </footer>
+  </div>
+
+  <script>
+    // Intersection Observer for fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
